@@ -1,0 +1,601 @@
+/* 테마 토큰: 라이트(기본) */
+:root {
+  color-scheme: light;
+
+  --color-bg: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-text: #222222;
+  --color-muted: #686868;
+  --color-border: #dddddd;
+  --color-track: #e6e8ec;
+  --color-primary: #2f5fc4;      /* 글자·테두리 강조 */
+  --color-primary-solid: #3b6fd8; /* 흰 글자를 올리는 버튼 배경 */
+  --color-primary-soft: #eef3fc;
+  --color-danger: #c53030;
+  --color-danger-solid: #c53030;
+  --color-danger-soft: #fdeeee;
+  --color-danger-text: #a82f2f;
+  --color-success-soft: #e8f6ee;
+  --color-success-text: #1f7a43;
+  --color-warning-border: #f0c36d;
+  --color-warning-soft: #fff7e0;
+  --color-warning-text: #7a5200;
+  --color-on-solid: #ffffff;
+  --color-toast-bg: #2b2d31;
+  --color-toast-text: #ffffff;
+  --color-toast-action: #9cc0ff;
+  --color-toast-hover: rgba(255, 255, 255, 0.1);
+  --color-invalid-ring: rgba(214, 69, 69, 0.35);
+  --shadow-toast: 0 4px 16px rgba(0, 0, 0, 0.2);
+  --color-focus: #ffbf47;
+
+  --color-work: #2f6fdb;
+  --color-personal: #1f7a43;
+  --color-study: #a85a0a;
+
+  --radius: 8px;
+}
+
+/* 테마 토큰: 다크 (시스템 설정 또는 직접 선택) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --color-bg: #15171c;
+    --color-surface: #1f2229;
+    --color-text: #e6e8ec;
+    --color-muted: #a0a6b1;
+    --color-border: #363b46;
+    --color-track: #30343d;
+    --color-primary: #7ea6ff;
+    --color-primary-solid: #3b6fd8;
+    --color-primary-soft: #232d42;
+    --color-danger: #ff8a8a;
+    --color-danger-solid: #c93d3d;
+    --color-danger-soft: #3a2224;
+    --color-danger-text: #ffb3b3;
+    --color-success-soft: #1d3326;
+    --color-success-text: #8fdcaa;
+    --color-warning-border: #8a6a24;
+    --color-warning-soft: #33290f;
+    --color-warning-text: #f3d48a;
+    --color-on-solid: #ffffff;
+    --color-toast-bg: #e6e8ec;
+    --color-toast-text: #15171c;
+    --color-toast-action: #2f5fc4;
+    --color-toast-hover: rgba(0, 0, 0, 0.08);
+    --color-invalid-ring: rgba(255, 138, 138, 0.4);
+    --shadow-toast: 0 4px 16px rgba(0, 0, 0, 0.5);
+
+    --color-work: #2f6fdb;
+    --color-personal: #1f7a43;
+    --color-study: #a85a0a;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #15171c;
+  --color-surface: #1f2229;
+  --color-text: #e6e8ec;
+  --color-muted: #a0a6b1;
+  --color-border: #363b46;
+  --color-track: #30343d;
+  --color-primary: #7ea6ff;
+  --color-primary-solid: #3b6fd8;
+  --color-primary-soft: #232d42;
+  --color-danger: #ff8a8a;
+  --color-danger-solid: #c93d3d;
+  --color-danger-soft: #3a2224;
+  --color-danger-text: #ffb3b3;
+  --color-success-soft: #1d3326;
+  --color-success-text: #8fdcaa;
+  --color-warning-border: #8a6a24;
+  --color-warning-soft: #33290f;
+  --color-warning-text: #f3d48a;
+  --color-on-solid: #ffffff;
+  --color-toast-bg: #e6e8ec;
+  --color-toast-text: #15171c;
+  --color-toast-action: #2f5fc4;
+  --color-toast-hover: rgba(0, 0, 0, 0.08);
+  --color-invalid-ring: rgba(255, 138, 138, 0.4);
+  --shadow-toast: 0 4px 16px rgba(0, 0, 0, 0.5);
+
+  --color-work: #2f6fdb;
+  --color-personal: #1f7a43;
+  --color-study: #a85a0a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
+    "Malgun Gothic", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* 1) 헤더 */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.header-text {
+  min-width: 0;
+}
+
+.theme-toggle {
+  font: inherit;
+  font-size: 1.2rem;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-primary);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.today {
+  margin: 4px 0 0;
+  color: var(--color-muted);
+}
+
+/* 2) 진행률 */
+.progress {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.progress-text {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.progress-bar {
+  height: 10px;
+  background: var(--color-track);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  background: var(--color-primary);
+  transition: width 0.3s ease;
+}
+
+.category-progress {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.progress-fill.is-complete {
+  background: var(--color-personal);
+}
+
+.progress-complete {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--color-success-soft);
+  color: var(--color-success-text);
+  font-weight: 700;
+  text-align: center;
+}
+
+.progress-complete[hidden] {
+  display: none;
+}
+
+/* 카테고리 배지 */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--color-on-solid);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-work { background: var(--color-work); }
+.badge-personal { background: var(--color-personal); }
+.badge-study { background: var(--color-study); }
+
+/* 3) 입력 영역 */
+.todo-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.todo-input,
+.todo-category {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: inherit;
+}
+
+.todo-input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 버튼 공통 */
+.btn {
+  font: inherit;
+  padding: 10px 16px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: var(--color-on-solid);
+  white-space: nowrap;
+}
+
+.btn-primary { background: var(--color-primary-solid); }
+.btn-danger { background: var(--color-danger-solid); }
+
+.btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.btn:hover { filter: brightness(0.92); }
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: none;
+}
+
+/* 화면에는 숨기고 기능은 유지 (파일 선택 input) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 저장 불가 배너 */
+.banner {
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-warning-border);
+  border-radius: var(--radius);
+  background: var(--color-warning-soft);
+  color: var(--color-warning-text);
+  font-weight: 600;
+}
+
+.banner[hidden] {
+  display: none;
+}
+
+/* 빈 입력 피드백 */
+.todo-input.is-invalid {
+  border-color: var(--color-danger);
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+@keyframes flash-border {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50% { box-shadow: 0 0 0 3px var(--color-invalid-ring); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .todo-input.is-invalid {
+    animation: flash-border 0.6s ease;
+  }
+
+  .progress-fill {
+    transition: none;
+  }
+}
+
+/* 4) 필터 탭 */
+.filters {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.filter-tab {
+  font: inherit;
+  flex: 1;
+  padding: 8px 4px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.filter-tab:hover {
+  color: var(--color-text);
+}
+
+.filter-tab.is-active {
+  color: var(--color-primary);
+  font-weight: 700;
+  border-bottom-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+/* 5) 할 일 목록 */
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 8px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.todo-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.todo-check {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.todo-delete {
+  font: inherit;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-danger);
+  cursor: pointer;
+}
+
+.todo-delete:hover {
+  background: var(--color-danger-soft);
+}
+
+.todo-edit {
+  font: inherit;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.todo-edit:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.todo-text {
+  cursor: text;
+}
+
+/* 편집 모드 */
+.todo-item.is-editing {
+  border-color: var(--color-primary);
+}
+
+.todo-edit-input,
+.todo-edit-category {
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: inherit;
+}
+
+.todo-edit-input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 완료 항목 */
+.todo-item.is-completed .todo-text {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+
+.todo-item.is-completed {
+  opacity: 0.6;
+}
+
+.empty-message {
+  text-align: center;
+  color: var(--color-muted);
+  padding: 32px 0;
+  margin: 0;
+}
+
+.empty-message[hidden] {
+  display: none;
+}
+
+/* 6) 하단 버튼 */
+.footer {
+  margin-top: 16px;
+  padding-bottom: 72px; /* 토스트가 버튼을 가리지 않도록 */
+}
+
+.footer-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.footer-message {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+}
+
+.footer-message[hidden] {
+  display: none;
+}
+
+.footer-message.is-error {
+  background: var(--color-danger-soft);
+  color: var(--color-danger-text);
+}
+
+.footer-message.is-success {
+  background: var(--color-success-soft);
+  color: var(--color-success-text);
+}
+
+/* 삭제 실행 취소 토스트 */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: calc(100% - 32px);
+  padding: 10px 12px 10px 16px;
+  border-radius: var(--radius);
+  background: var(--color-toast-bg);
+  color: var(--color-toast-text);
+  box-shadow: var(--shadow-toast);
+  z-index: 10;
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+.toast-undo {
+  font: inherit;
+  font-weight: 700;
+  padding: 4px 10px;
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-toast-action);
+  cursor: pointer;
+}
+
+.toast-undo:hover {
+  background: var(--color-toast-hover);
+}
+
+/* 키보드 포커스 */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.todo-input:focus-visible,
+.todo-category:focus-visible {
+  border-color: var(--color-primary);
+}
+
+/* 모바일 반응형 */
+@media (max-width: 480px) {
+  .container {
+    padding: 16px 12px;
+  }
+
+  .title {
+    font-size: 1.4rem;
+  }
+
+  .todo-form {
+    flex-wrap: wrap;
+  }
+
+  .todo-input {
+    flex-basis: 100%;
+  }
+
+  .todo-category {
+    flex: 1;
+  }
+
+  .footer-buttons .btn {
+    flex: 1 1 auto;
+  }
+
+  .todo-item.is-editing {
+    flex-wrap: wrap;
+  }
+
+  .todo-item.is-editing .todo-edit-input {
+    flex-basis: 100%;
+  }
+
+  .todo-item.is-editing .todo-edit-category {
+    flex: 1;
+  }
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>할 일 목록</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // 첫 화면이 그려지기 전에 저장된 테마를 적용해 깜빡임을 막는다.
+    try {
+      var savedTheme = JSON.parse(localStorage.getItem('todo-app:v1')).ui.theme;
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <main class="container">
+    <!-- 저장소 사용 불가 안내 -->
+    <div class="banner" id="storage-banner" role="alert" hidden>
+      저장이 되지 않습니다. 이 브라우저에서는 새로고침하거나 창을 닫으면 변경 내용이 사라져요.
+    </div>
+
+    <!-- 1) 헤더 -->
+    <header class="header">
+      <div class="header-text">
+        <h1 class="title">할 일 목록</h1>
+        <p class="today" id="today" aria-live="polite"></p>
+      </div>
+      <button type="button" class="theme-toggle" id="theme-toggle"
+              aria-label="다크 모드" aria-pressed="false" title="다크 모드로 전환">🌙</button>
+    </header>
+
+    <!-- 2) 진행률 영역 -->
+    <section class="progress" aria-label="진행률">
+      <p class="progress-text" id="progress-text">0 / 0 (0%)</p>
+      <div class="progress-bar" role="progressbar" aria-label="전체 진행률"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <p class="category-progress" id="category-progress">업무 0/0 · 개인 0/0 · 공부 0/0</p>
+      <p class="progress-complete" id="progress-complete" role="status" hidden>오늘 할 일 모두 끝!</p>
+    </section>
+
+    <!-- 3) 입력 영역 -->
+    <form class="todo-form" id="todo-form" autocomplete="off">
+      <input type="text" id="todo-input" class="todo-input" maxlength="100"
+             placeholder="할 일을 입력하세요" aria-label="할 일 입력">
+      <select id="todo-category" class="todo-category" aria-label="카테고리 선택">
+        <option value="work">업무</option>
+        <option value="personal">개인</option>
+        <option value="study">공부</option>
+      </select>
+      <button type="submit" class="btn btn-primary" aria-label="할 일 추가">추가</button>
+    </form>
+
+    <!-- 4) 필터 탭 -->
+    <nav class="filters" id="filters" aria-label="카테고리 필터">
+      <button type="button" class="filter-tab is-active" aria-pressed="true"
+              data-filter="all" aria-label="전체 보기">전체</button>
+      <button type="button" class="filter-tab" aria-pressed="false"
+              data-filter="work" aria-label="업무만 보기">업무</button>
+      <button type="button" class="filter-tab" aria-pressed="false"
+              data-filter="personal" aria-label="개인만 보기">개인</button>
+      <button type="button" class="filter-tab" aria-pressed="false"
+              data-filter="study" aria-label="공부만 보기">공부</button>
+    </nav>
+
+    <!-- 5) 할 일 목록 -->
+    <section class="list-section" aria-label="할 일 목록">
+      <ul class="todo-list" id="todo-list"></ul>
+      <p class="empty-message" id="empty-message">할 일이 없어요. 위에서 추가해 보세요.</p>
+    </section>
+
+    <!-- 6) 하단 버튼 영역 -->
+    <footer class="footer">
+      <div class="footer-buttons">
+        <button type="button" class="btn btn-secondary" id="export-btn"
+                aria-label="할 일 데이터를 JSON 파일로 내보내기">내보내기</button>
+        <button type="button" class="btn btn-secondary" id="import-btn"
+                aria-label="JSON 백업 파일에서 할 일 가져오기">가져오기</button>
+        <input type="file" id="import-file" class="visually-hidden" accept=".json,application/json"
+               tabindex="-1" aria-label="가져올 백업 파일 선택">
+        <button type="button" class="btn btn-danger" id="clear-completed"
+                aria-label="완료 항목 삭제">완료 항목 삭제</button>
+      </div>
+      <p class="footer-message" id="footer-message" role="alert" hidden></p>
+    </footer>
+  </main>
+
+  <!-- 삭제 실행 취소 토스트 -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-message">삭제했어요</span>
+    <button type="button" class="toast-undo" id="toast-undo" aria-label="삭제 실행 취소">실행 취소</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
